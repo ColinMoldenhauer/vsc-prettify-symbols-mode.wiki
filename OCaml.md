@@ -33,7 +33,4 @@ Basic substitutions:
 { "ugly": "\\|",            "pretty": "║", "pre": "^\\s+" }```
 ```
 
-Note: symbol 'not identical to' (&#x2262 ≢) is not always rendered correctly in Chrome on Windows. The following may be a better alternative:
-```json
-{ "ugly": "/=",       "pretty": "\u2262\u20D2" },
-```
+Note: symbol 'not identical to' (&#x2262 ≢) is not always rendered correctly in Chrome on Windows.
