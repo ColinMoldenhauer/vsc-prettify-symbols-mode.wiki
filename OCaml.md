@@ -33,4 +33,4 @@ Basic substitutions:
 { "ugly": "\\|",            "pretty": "║", "pre": "^\\s+" }```
 ```
 
-Note: symbol 'not identical to' (&#x2262 ≢) is not always rendered correctly in Chrome on Windows.
+Note: symbol 'not identical to' (&#x2262 ≢) is not always rendered correctly in Chrome on Windows. Potential alternative: ⧥.
