@@ -1,7 +1,3 @@
 Welcome to the vsc-prettify-symbols-mode wiki!
 
-Example substitutions:
-- [Coq]()
-- [F#]()
-- [Haskell]()
-- [OCaml]()
+Please add your own substitution recommendations and comments.
