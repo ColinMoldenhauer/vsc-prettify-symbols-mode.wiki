@@ -2,3 +2,9 @@ Please add your own substitution languages, recommendations, corrections, and co
 
 Resources:
 * [Mathematical operators and symbols in Unicode](https://en.wikipedia.org/wiki/Mathematical_operators_and_symbols_in_Unicode)
+
+Language examples:
+* [Coq](Coq)
+* [F#](F#)
+* [Haskell](Haskell)
+* [OCaml](OCaml)
