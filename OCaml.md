@@ -12,7 +12,6 @@ Basic substitutions:
 { "ugly": "==",             "pretty": "≡" },
 { "ugly": "!=",             "pretty": "≢" },
 { "ugly": "<>",             "pretty": "≠" },
-{ "ugly": "\\(\\)",         "pretty": "∅" },
 { "ugly": "&&",             "pretty": "∧" },
 { "ugly": "\\|\\|",         "pretty": "∨" },
 { "ugly": "not\\s?",        "pretty": "¬", "pre": "\\b", "post": "\\b" },
