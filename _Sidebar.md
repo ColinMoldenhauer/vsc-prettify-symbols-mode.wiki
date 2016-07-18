@@ -1,5 +1,5 @@
 Language examples:
 * [Coq](Coq)
-* [F#](F#)
+* [F#](F%23)
 * [Haskell](Haskell)
 * [OCaml](OCaml)
