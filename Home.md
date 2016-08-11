@@ -10,4 +10,4 @@ Language examples:
 * [OCaml](OCaml)
 
 Font-specific examples:
-* [Fira Code Symbols Regular](Fira Code Symbols Regular)
+* [Fira Code Symbols Regular (for Fira Code and Fira Mono)](Fira Code Symbols Regular)
