@@ -1,4 +1,4 @@
-If you use [Fira Code](https://github.com/tonsky/FiraCode) or [Fira Mono](https://github.com/mozilla/Fira) typefaces, then download the [Fira Code Symbols fallback font](https://github.com/tonsky/FiraCode/files/412440/FiraCode-Regular-Symbol.zip) and use the settings below.
+If you use [Fira Code](https://github.com/tonsky/FiraCode) or [Fira Mono](https://github.com/mozilla/Fira) typefaces, then download the [Fira Code Symbol fallback font](https://github.com/tonsky/FiraCode/files/412440/FiraCode-Regular-Symbol.zip) and use the settings below.
 
 ```json
 "editor.fontFamily": "'Fira Code Symbols', 'Fira Mono', monospace",
