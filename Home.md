@@ -8,3 +8,6 @@ Language examples:
 * [F#](F%23)
 * [Haskell](Haskell)
 * [OCaml](OCaml)
+
+Font-specific examples:
+* [Fira Code Symbols Regular](Fira Code Symbols Regular)
