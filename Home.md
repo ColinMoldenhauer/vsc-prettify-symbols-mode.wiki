@@ -9,6 +9,7 @@ Language examples:
 * [Haskell](Haskell)
 * [OCaml](OCaml)
 * [Python](Python)
+* [Hy](Hy)
 
 Font-specific examples:
 * [Fira Code Symbol Regular (for Fira Code and Fira Mono)](Fira Code Symbol Regular)
