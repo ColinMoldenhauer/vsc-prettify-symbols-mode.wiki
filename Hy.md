@@ -7,12 +7,10 @@
   "substitutions"       : [
     { "ugly": "defn",         "pretty": "ƒ", "pre": "\\b", "post": "\\b"},
     { "ugly": "fn",           "pretty": "λ", "pre": "\\b", "post": "\\b"},
-    { "ugly": "lambda",       "pretty": "ﬦ", "pre": "\\b", "post": "\\b"},
     { "ugly": "sfor",         "pretty": "s∀", "pre": "\\b", "post": "\\b"},
     { "ugly": "\\*",          "pretty": "·", "pre": "[^\\*]|^", "post": "\\s|$"},
     { "ugly": "math.sqrt",    "pretty": "√", "pre": "\\(", "post": "\\b"},
     { "ugly": "sum",          "pretty": "∑", "pre": "\\(", "post": "\\b"},
-    { "ugly": "print",        "pretty": "", "pre": "\\(", "post": "\\ "},
     { "ugly": "in",           "pretty": "∈", "pre": "\\b", "post": "\\b"},
     { "ugly": "not-in",       "pretty": "∉", "pre": "\\b", "post": "\\b" },
     { "ugly": "epsilon",      "pretty": "ε", "pre": "\\b", "post": "\\b" },
