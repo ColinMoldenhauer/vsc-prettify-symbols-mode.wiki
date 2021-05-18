@@ -4,3 +4,4 @@ Language examples:
 * [Haskell](Haskell)
 * [OCaml](OCaml)
 * [Python](Python)
+* [Hy](Hy)
