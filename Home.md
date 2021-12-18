@@ -10,6 +10,7 @@ Language examples:
 * [OCaml](OCaml)
 * [Python](Python)
 * [Hy](Hy)
+* [Latex](Latex)
 
 Font-specific examples:
 * [Fira Code Symbol Regular (for Fira Code and Fira Mono)](Fira Code Symbol Regular)
