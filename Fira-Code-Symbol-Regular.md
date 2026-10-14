@@ -1,10 +1,12 @@
+> **Note:** this page dates from before Fira Code shipped programming ligatures. Current versions of [Fira Code](https://github.com/tonsky/FiraCode) render most of these sequences natively when `"editor.fontLigatures": true`, which is usually simpler than substitutions. The setup below is only useful for the old fallback font or for Fira Mono.
+
 If you use [Fira Code](https://github.com/tonsky/FiraCode) or [Fira Mono](https://github.com/mozilla/Fira) typefaces, then download the [Fira Code Symbol fallback font](https://github.com/tonsky/FiraCode/files/412440/FiraCode-Regular-Symbol.zip) and use the settings below.
 
 ```json
 "editor.fontFamily": "'Fira Code Symbols', 'Fira Mono', monospace",
 // "editor.fontFamily": "'Fira Code Symbols', 'Fira Code', monospace",
 // "editor.fontLigatures": false,
-"prettifySymbolsMode.substitutions": [
+"prettifySymbols.substitutions": [
   {
     "language": "*",
     "substitutions": [

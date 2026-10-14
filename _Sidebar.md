@@ -1,7 +1,13 @@
+[Home](Home) | [Settings](Settings)
+
 Language examples:
 * [Coq](Coq)
 * [F#](F%23)
 * [Haskell](Haskell)
+* [Hy](Hy)
+* [Latex](Latex)
 * [OCaml](OCaml)
 * [Python](Python)
-* [Hy](Hy)
+
+Fonts:
+* [Fira Code Symbol Regular](Fira-Code-Symbol-Regular)

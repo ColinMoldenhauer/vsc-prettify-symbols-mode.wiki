@@ -29,7 +29,7 @@ Basic substitutions:
 { "ugly": "List[.]for_all", "pretty": "∀", "pre": "\\b", "post": "\\b" },
 { "ugly": "List[.]exists",  "pretty": "∃", "pre": "\\b", "post": "\\b" },
 { "ugly": "List[.]mem",     "pretty": "∈", "pre": "\\b", "post": "\\b" },
-{ "ugly": "\\|",            "pretty": "║", "pre": "^\\s+" }```
+{ "ugly": "\\|",            "pretty": "║", "pre": "^\\s+" }
 ```
 
 Note: symbol 'not identical to' (&#x2262 ≢) is not always rendered correctly in Chrome on Windows. Potential alternative: ⧥.

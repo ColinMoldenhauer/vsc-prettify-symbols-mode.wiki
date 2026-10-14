@@ -5,7 +5,7 @@ Language setting:
 
 Basic substitutions:
 ```json
-{ "ugly": "\\",       "pretty": "λ"},
+{ "ugly": "\\\\",     "pretty": "λ", "post": "\\s*(?:\\w|_).*?\\s*->" },
 { "ugly": "->",       "pretty": "→" },
 { "ugly": "<-",       "pretty": "←" },
 { "ugly": "==",       "pretty": "≡" },

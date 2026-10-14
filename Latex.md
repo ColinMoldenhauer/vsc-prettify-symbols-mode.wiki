@@ -8,7 +8,6 @@ Basic math symbols :
 { "ugly": "\\\\exists",             "pretty": "∃" },
 { "ugly": "\\\\nexists",            "pretty": "∄" },
 { "ugly": "\\\\nexi",               "pretty": "∄" },
-{ "ugly": "\\\\Rightarrow",         "pretty": "⇒" },
 { "ugly": "\\\\leq",                "pretty": "≤" },
 { "ugly": "\\\\geq",                "pretty": "≥" },
 { "ugly": "\\\\in",                 "pretty": "∈" },

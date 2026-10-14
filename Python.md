@@ -1,5 +1,5 @@
 ```json
-"prettifySymbolsMode.substitutions": [{
+"prettifySymbols.substitutions": [{
     "language": "python",
     "substitutions": [
         { "ugly": "and", "pretty": "∧", "pre": "\\s|^", "post": "\\s|$" },

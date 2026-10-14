@@ -1,34 +1,45 @@
-* `prettifySymbolsMode.prettyCursor`: Rendering options for symbols that are contacted by the cursor. `"boxed"` displays a box outline and `"none"` does not change its appearance.
-* `prettifySymbolsMode.adjustCursorMovement`: If `true`, this extension will attempt to adjust cursor movement so that each symbol behaves as a single character. This currently does not work for all kinds of cursor movement.
-* `prettifySymbolsMode.revealOn`: Controls if and when a symbol is unfolded to reveal the original text in response to cursor(s) proximity and selection.
-* `prettifySymbolsMode.substitutions`: An array of settings for different language targets. Each entry consists of:
-  - `language`: Describes the languages on which this entry applies. [Refer to the vscode API for more information](https://code.visualstudio.com/docs/extensionAPI/vscode-api#_languages). Can be any of the following forms:
-    1. A language identifier, as defined by vscode and the extensions you have installed (e.g. "ocaml", "fsharp", "plaintext"). 
-    2. A [`DocumentFilter`](https://code.visualstudio.com/docs/extensionAPI/vscode-api#DocumentFilter), composed of one or more of:
-      + `language`: a language identifier
-      + `pattern`: a glob pattern (e.g. `"**/*.{txt,ml}"`)
-      + `scheme`: a URL scheme (e.g. `"http"` or "file")
-    3. An array of (a) and (b)
-  - `prettyCursor`: overrides `prettifySymbolsMode.prettyCursor`
-  - `adjustCursorMovement`: overrides `prettifySymbolsMode.adjustCursorMovement`
-  - `revealOn`: overrides `prettifySymbolsMode.revealOn`
-  - `substitutions`: an array of substitutions
-    + `ugly` [required]: A pattern to describe the text to be replaced. (uses Javascript regular expressions).
-    + `pretty` [required]: Plain-text substitution. You can use Unicode characters directly or escape them, e.g. `\u2211` is ∑.
-    + `pre`: the text before "ugly" must match this regular expression for the substitution to proceed.
-    + `post`: the text after"ugly" must match this regular expression for the substitution to proceed.
-    + `style`: styling options to be applied to "pretty"
-      * `border`: CSS styling property
-      * `textDecoration`: CSS styling property
-      * `color`: CSS styling property
-      * `backgroundColor`: CSS styling property
-      * `light`: styles to be applied when a "light" theme is selected
-        - `border`: CSS styling property
-        - `textDecoration`: CSS styling property
-        - `color`: CSS styling property
-        - `backgroundColor`: CSS styling property
-      * `dark`: styles to be applied when a "dark" theme is selected
-        - `border`: CSS styling property
-        - `textDecoration`: CSS styling property
-        - `color`: CSS styling property
-        - `backgroundColor`: CSS styling property
+Settings of Prettify Symbols Mode (Continued). The [README](https://github.com/ColinMoldenhauer/vsc-prettify-symbols-mode#configuration) explains them in more detail; this page is a quick reference. All keys can also be set in the VS Code settings UI.
+
+## Global settings
+
+* `prettifySymbols.substitutions`: array of language entries, see below.
+* `prettifySymbols.revealOn`: when to show the original ("ugly") text. `"cursor"` (default), `"cursor-inside"`, `"active-line"`, `"selection"` or `"none"`.
+* `prettifySymbols.prettyCursor`: rendering of a symbol that is contacted by the cursor. `"boxed"` (default) displays a box outline, `"none"` does not change its appearance.
+* `prettifySymbols.adjustCursorMovement`: if `true`, cursor movement treats each symbol as a single character. Defaults to `false`. This currently does not work for all kinds of cursor movement.
+* `prettifySymbols.insertionPosition`: `"before"` (default) or `"after"`. Where the "pretty" text is inserted relative to the original text; `"before"` avoids issues with syntax highlighting.
+* `prettifySymbols.preserveAlignment`: `"off"` (default), `"end-of-line"` or `"all"`. Pads a symbol that is shorter than its "ugly" text with spaces, so that trailing comments (`"end-of-line"`) or all text after the following spaces (`"all"`) keep their column.
+
+## Language entries
+
+Each entry of `prettifySymbols.substitutions` has:
+
+* `language`: the languages the entry applies to. Can be any of
+  1. a language identifier as defined by VS Code and the extensions you have installed (e.g. `"ocaml"`, `"fsharp"`, `"plaintext"`),
+  2. a [`DocumentFilter`](https://code.visualstudio.com/api/references/vscode-api#DocumentFilter), composed of one or more of
+     * `language`: a language identifier
+     * `pattern`: a glob pattern (e.g. `"**/*.{txt,ml}"`)
+     * `scheme`: a URL scheme (e.g. `"http"` or `"file"`)
+  3. an array of (1) and (2).
+* `revealOn`, `prettyCursor`, `adjustCursorMovement`: override the global settings of the same name for this entry.
+* `substitutions`: array of substitutions, see below.
+* Advanced options, only needed together with `"scope"`: `hideTextMethod`, `combineIdenticalScopes`, `textMateGrammar`, `textMateInitialScope`.
+
+## Substitutions
+
+* `ugly` [required]: a JavaScript regular expression describing the text to be replaced.
+* `pretty`: plain-text replacement. Unicode characters can be used directly or escaped, e.g. `∑` is ∑. If omitted, `style` must be given and is applied to the "ugly" text instead.
+* `pre`: the text before `ugly` must match this regular expression for the substitution to proceed.
+* `post`: the text after `ugly` must match this regular expression for the substitution to proceed.
+* `scope`: restrict the substitution to tokens with this TextMate scope. Experimental, only available on VS Code versions older than 1.21.1.
+* `style`: styling applied to `pretty`
+  * `border`, `textDecoration`, `color`, `backgroundColor`: CSS properties
+  * `light`: the same four properties, applied when a light theme is selected
+  * `dark`: the same four properties, applied when a dark theme is selected
+
+## Commands
+
+For keybindings:
+* `prettifySymbols.copyWithSubstitutions`: copy the selected text with "pretty" substitutions applied
+* `prettifySymbols.enablePrettySymbols`
+* `prettifySymbols.disablePrettySymbols`
+* `prettifySymbols.togglePrettySymbols`
