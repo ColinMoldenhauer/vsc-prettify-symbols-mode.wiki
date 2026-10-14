@@ -8,7 +8,7 @@ Settings of Prettify Symbols Mode (Continued). The [README](https://github.com/C
 * `prettifySymbols.adjustCursorMovement`: if `true`, cursor movement treats each symbol as a single character. Defaults to `false`. This currently does not work for all kinds of cursor movement.
 * `prettifySymbols.insertionPosition`: `"before"` (default) or `"after"`. Where the "pretty" text is inserted relative to the original text; `"before"` avoids issues with syntax highlighting.
 * `prettifySymbols.hideTextMethod`: `"hack-letterSpacing"` (default), `"hack-fontSize"` or `"none"`. How the original text is hidden: with a negative letter spacing, by shrinking its font size, or not at all (the "pretty" text is shown next to it). Can be overridden per language entry.
-* `prettifySymbols.preserveAlignment`: `"off"` (default), `"end-of-line"` or `"all"`. Keeps text after shortened symbols at its column by inserting the width they lost (as spaces) directly before the next text after a run of spaces. `"end-of-line"` pads only the gap in front of a trailing comment (needs a TextMate grammar to detect comments), `"all"` pads every gap of two or more spaces. Tabs are not supported.
+* `prettifySymbols.preserveAlignment`: `"off"` (default), `"comments"` or `"columns"`. Keeps text after shortened symbols at its column by inserting the width they lost (as spaces) directly before the next text after a run of spaces. `"comments"` keeps trailing comments aligned: it pads only the gap in front of a trailing comment (needs a TextMate grammar to detect comments), `"columns"` keeps every column aligned: it pads every gap of two or more spaces. Tabs are not supported.
 
 ## Language entries
 
@@ -49,7 +49,7 @@ A `settings.json` snippet that lists every option, to copy and trim down. The gl
     "prettifySymbols.adjustCursorMovement": false,
     "prettifySymbols.insertionPosition": "before",  // "before" | "after"
     "prettifySymbols.hideTextMethod": "hack-letterSpacing",  // "hack-letterSpacing" | "hack-fontSize" | "none"
-    "prettifySymbols.preserveAlignment": "off",     // "off" | "end-of-line" | "all"
+    "prettifySymbols.preserveAlignment": "off",     // "off" | "comments" | "columns"
 
     "prettifySymbols.substitutions": [
         {
