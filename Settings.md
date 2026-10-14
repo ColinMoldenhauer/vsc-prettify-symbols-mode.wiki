@@ -7,7 +7,8 @@ Settings of Prettify Symbols Mode (Continued). The [README](https://github.com/C
 * `prettifySymbols.prettyCursor`: rendering of a symbol that is contacted by the cursor. `"boxed"` (default) displays a box outline, `"none"` does not change its appearance.
 * `prettifySymbols.adjustCursorMovement`: if `true`, cursor movement treats each symbol as a single character. Defaults to `false`. This currently does not work for all kinds of cursor movement.
 * `prettifySymbols.insertionPosition`: `"before"` (default) or `"after"`. Where the "pretty" text is inserted relative to the original text; `"before"` avoids issues with syntax highlighting.
-* `prettifySymbols.preserveAlignment`: `"off"` (default), `"end-of-line"` or `"all"`. Pads a symbol that is shorter than its "ugly" text with spaces, so that trailing comments (`"end-of-line"`) or all text after the following spaces (`"all"`) keep their column.
+* `prettifySymbols.hideTextMethod`: `"hack-letterSpacing"` (default), `"hack-fontSize"` or `"none"`. How the original text is hidden: with a negative letter spacing, by shrinking its font size, or not at all (the "pretty" text is shown next to it). Can be overridden per language entry.
+* `prettifySymbols.preserveAlignment`: `"off"` (default), `"end-of-line"` or `"all"`. Keeps text after shortened symbols at its column by inserting the width they lost (as spaces) directly before the next text after a run of spaces. `"end-of-line"` pads only the gap in front of a trailing comment (needs a TextMate grammar to detect comments), `"all"` pads every gap of two or more spaces. Tabs are not supported.
 
 ## Language entries
 
@@ -22,7 +23,7 @@ Each entry of `prettifySymbols.substitutions` has:
   3. an array of (1) and (2).
 * `revealOn`, `prettyCursor`, `adjustCursorMovement`: override the global settings of the same name for this entry.
 * `substitutions`: array of substitutions, see below.
-* Advanced options, only needed together with `"scope"`: `hideTextMethod`, `combineIdenticalScopes`, `textMateGrammar`, `textMateInitialScope`.
+* Advanced options, only needed together with `"scope"`: `combineIdenticalScopes`, `textMateGrammar`, `textMateInitialScope`.
 
 ## Substitutions
 
@@ -35,6 +36,72 @@ Each entry of `prettifySymbols.substitutions` has:
   * `border`, `textDecoration`, `color`, `backgroundColor`: CSS properties
   * `light`: the same four properties, applied when a light theme is selected
   * `dark`: the same four properties, applied when a dark theme is selected
+
+## Example with all options
+
+A `settings.json` snippet that lists every option, to copy and trim down. The global values are the defaults, the language entries show the per-language overrides. VS Code accepts comments in `settings.json`.
+
+```jsonc
+{
+    // global settings (values shown are the defaults)
+    "prettifySymbols.revealOn": "cursor",           // "cursor" | "cursor-inside" | "active-line" | "selection" | "none"
+    "prettifySymbols.prettyCursor": "boxed",        // "boxed" | "none"
+    "prettifySymbols.adjustCursorMovement": false,
+    "prettifySymbols.insertionPosition": "before",  // "before" | "after"
+    "prettifySymbols.hideTextMethod": "hack-letterSpacing",  // "hack-letterSpacing" | "hack-fontSize" | "none"
+    "prettifySymbols.preserveAlignment": "off",     // "off" | "end-of-line" | "all"
+
+    "prettifySymbols.substitutions": [
+        {
+            // language: id, DocumentFilter or an array of both
+            "language": [
+                "python",
+                { "language": "plaintext", "pattern": "**/*.{txt,py}", "scheme": "file" }
+            ],
+
+            // per-entry overrides of the global settings
+            "revealOn": "active-line",
+            "prettyCursor": "none",
+            "adjustCursorMovement": true,
+            "hideTextMethod": "hack-fontSize",
+
+            "substitutions": [
+                // plain replacement, restricted by the surrounding text
+                { "ugly": "lambda", "pretty": "λ", "pre": "\\b", "post": "\\b" },
+
+                // replacement with styling
+                {
+                    "ugly": "sum",
+                    "pretty": "∑",
+                    "pre": "\\b",
+                    "post": "\\(",
+                    "style": {
+                        "border": "1px dotted gray",
+                        "textDecoration": "underline",
+                        "color": "red",
+                        "backgroundColor": "yellow",
+                        "light": { "color": "darkred", "backgroundColor": "lightyellow" },
+                        "dark": { "color": "salmon", "backgroundColor": "#333300" }
+                    }
+                },
+
+                // no "pretty": only style the "ugly" text
+                { "ugly": "TODO", "style": { "color": "orange" } }
+            ]
+        },
+        {
+            // advanced options, only needed together with "scope"
+            "language": "fsharp",
+            "combineIdenticalScopes": false,
+            "textMateGrammar": "/path/to/fsharp.tmLanguage.json",
+            "textMateInitialScope": "source.fsharp",
+            "substitutions": [
+                { "ugly": "->", "pretty": "→", "scope": "keyword.operator" }
+            ]
+        }
+    ]
+}
+```
 
 ## Commands
 
