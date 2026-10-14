@@ -1,3 +1,5 @@
+![F# example: plain code, extension enabled, clicking a symbol reveals the original](https://raw.githubusercontent.com/wiki/ColinMoldenhauer/vsc-prettify-symbols-mode/images/fsharp.gif)
+
 Language setting:
 ```json
 "language": "fsharp",

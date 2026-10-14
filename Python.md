@@ -1,3 +1,5 @@
+![Python example: plain code, extension enabled, clicking a symbol reveals the original](https://raw.githubusercontent.com/wiki/ColinMoldenhauer/vsc-prettify-symbols-mode/images/python.gif)
+
 ```json
 "prettifySymbols.substitutions": [{
     "language": "python",

@@ -1,3 +1,5 @@
+![Latex example: plain code, extension enabled, clicking a symbol reveals the original](https://raw.githubusercontent.com/wiki/ColinMoldenhauer/vsc-prettify-symbols-mode/images/latex.gif)
+
 Language setting:
 ```json
 "language": ["latex",  {"pattern": "**/*.{tex}"}],
@@ -10,11 +12,11 @@ Basic math symbols :
 { "ugly": "\\\\nexi",               "pretty": "∄" },
 { "ugly": "\\\\leq",                "pretty": "≤" },
 { "ugly": "\\\\geq",                "pretty": "≥" },
-{ "ugly": "\\\\in",                 "pretty": "∈" },
-{ "ugly": "\\\\subset",             "pretty": "⊂" },
+{ "ugly": "\\\\in",                 "pretty": "∈", "post": "(?![a-zA-Z])" },
 { "ugly": "\\\\subseteq",           "pretty": "⊆" },
-{ "ugly": "\\\\supset",             "pretty": "⊃" },
+{ "ugly": "\\\\subset",             "pretty": "⊂" },
 { "ugly": "\\\\supseteq",           "pretty": "⊇" },
+{ "ugly": "\\\\supset",             "pretty": "⊃" },
 { "ugly": "\\\\cup",                "pretty": "∪" },
 { "ugly": "\\\\cap",                "pretty": "∩" },
 { "ugly": "\\\\times",              "pretty": "×" },

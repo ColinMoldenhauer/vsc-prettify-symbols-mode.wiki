@@ -1,3 +1,5 @@
+![OCaml example: plain code, extension enabled, clicking a symbol reveals the original](https://raw.githubusercontent.com/wiki/ColinMoldenhauer/vsc-prettify-symbols-mode/images/ocaml.gif)
+
 Language setting:
 ```json
 "language": "ocaml",

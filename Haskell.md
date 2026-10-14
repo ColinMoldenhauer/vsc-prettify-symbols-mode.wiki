@@ -1,3 +1,5 @@
+![Haskell example: plain code, extension enabled, clicking a symbol reveals the original](https://raw.githubusercontent.com/wiki/ColinMoldenhauer/vsc-prettify-symbols-mode/images/haskell.gif)
+
 Language setting:
 ```json
 "language": "haskell",
