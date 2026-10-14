@@ -1,10 +1,33 @@
-![Latex example: plain code, extension enabled, clicking a symbol reveals the original](https://raw.githubusercontent.com/wiki/ColinMoldenhauer/vsc-prettify-symbols-mode/images/latex.gif)
+LaTeX commands rendered as the symbols they produce: math symbols, arrows, Greek letters and blackboard bold. Requires an extension that provides the language id `latex` (e.g. LaTeX Workshop).
 
-Language setting:
+## Where to put it
+
+The rules go into your VS Code `settings.json`. Open the command palette (`Ctrl+Shift+P`) and run *Preferences: Open User Settings (JSON)* to enable them for all projects, or edit `.vscode/settings.json` to enable them for one workspace. Add an entry for this language to the `prettifySymbols.substitutions` array (if the setting already exists, add the entry to the existing array; entries for different languages sit side by side):
+
+```jsonc
+"prettifySymbols.substitutions": [
+    {
+        "language": ["latex", {"pattern": "**/*.tex"}],
+        "substitutions": [
+            // paste the rules from below here
+        ]
+    }
+]
+```
+
+Changes take effect as soon as you save `settings.json`. The extension is enabled by default; the animation at the bottom starts with it switched off only to show the difference.
+
+## Language setting
+
 ```json
 "language": ["latex",  {"pattern": "**/*.{tex}"}],
 ```
-Basic math symbols :
+
+A language id together with a file pattern, so the rules also apply when a `.tex` file is not detected as LaTeX.
+
+## Rules
+
+Basic math symbols:
 ```json
 { "ugly": "\\\\forall",             "pretty": "∀" },
 { "ugly": "\\\\exists",             "pretty": "∃" },
@@ -25,11 +48,10 @@ Basic math symbols :
 { "ugly": "\\\\top",                "pretty": "⊤" },
 { "ugly": "\\\\land",               "pretty": "∧" },
 { "ugly": "\\\\lor",                "pretty": "∨" },
-
 ```
 
-Arrows :
-```json                
+Arrows:
+```json
 { "ugly": "\\\\leftarrow",          "pretty": "←" },
 { "ugly": "\\\\longleftarrow",      "pretty": "⟵" },
 { "ugly": "\\\\Leftarrow",          "pretty": "⇐" },
@@ -46,7 +68,7 @@ Arrows :
 { "ugly": "\\\\Downarrow",          "pretty": "⇓" },
 ```
 
-Greek letters :
+Greek letters:
 ```json
 { "ugly": "\\\\alpha",              "pretty": "α" },
 { "ugly": "\\\\beta",               "pretty": "β" },
@@ -73,7 +95,7 @@ Greek letters :
 { "ugly": "\\\\Omega",              "pretty": "Ω" },
 ```
 
-Mathbb : 
+Mathbb:
 ```json
 { "ugly": "\\\\mathbb{A}",          "pretty": "𝔸" },
 { "ugly": "\\\\mathbb{B}",          "pretty": "𝔹" },
@@ -100,5 +122,22 @@ Mathbb :
 { "ugly": "\\\\mathbb{W}",          "pretty": "𝕎" },
 { "ugly": "\\\\mathbb{X}",          "pretty": "𝕏" },
 { "ugly": "\\\\mathbb{Y}",          "pretty": "𝕐" },
-{ "ugly": "\\\\mathbb{Z}",          "pretty": "ℤ" },               
+{ "ugly": "\\\\mathbb{Z}",          "pretty": "ℤ" },
 ```
+
+## What is what
+
+Each rule is one line: `ugly` is a regular expression for the text to hide, `pretty` is what is shown instead, and the optional `pre` and `post` are regular expressions that must match the text just before and after, without being replaced themselves. Backslashes are written twice because the value is parsed by JSON and then as a regular expression. See [Settings](Settings) for all fields.
+
+* A LaTeX command starts with a backslash, which has to be escaped twice, hence `\\\\forall` in the JSON for `\forall`.
+* The rules replace commands wherever they appear, inside and outside math mode, so a `\in` in running text is also shown as `∈`.
+* `\in` has a `post` that excludes a following letter, so that `\int` and `\infty` are not cut into `∈t` and `∈fty`.
+* Rules are tried in order, and the first match wins: a command that is the beginning of another one (`\subset` and `\subseteq`) must be listed after the longer one.
+* Add your own symbols the same way, for example `{ "ugly": "\\\\mathcal{O}", "pretty": "𝒪" }`.
+* The blackboard bold letters rely on your font or a fallback font that has the Unicode block *Mathematical Alphanumeric Symbols*.
+
+## In action
+
+![Latex example: plain code, extension enabled, clicking a symbol reveals the original](https://raw.githubusercontent.com/wiki/ColinMoldenhauer/vsc-prettify-symbols-mode/images/latex.gif)
+
+The animation is rendered from the rules on this page. The code is never modified: clicking into a symbol (or moving the cursor onto it) shows the original text again, and the symbol returns when the cursor leaves.

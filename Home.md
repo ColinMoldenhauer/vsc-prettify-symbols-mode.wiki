@@ -17,7 +17,7 @@ The `ugly`, `pre` and `post` values are regular expressions inside a JSON string
 
 > **Note:** the settings prefix is `prettifySymbols`. The original extension used `prettifySymbolsMode`; if you copy snippets from elsewhere, rename the key.
 
-Each language page starts with an animation: the sample script as plain code, with the extension enabled, and with a symbol revealed by the cursor. The animations are rendered from the rules listed on the page (not screen recordings), so what you see is what these rules produce.
+Each language page ends with an animation: the sample script as plain code, with the extension enabled, and with a symbol revealed by the cursor. The animations are rendered from the rules listed on the page (not screen recordings), so what you see is what these rules produce.
 
 ## Language examples
 * [Coq](Coq)
